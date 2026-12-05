@@ -1,0 +1,151 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Wanderly destination services",
+    "version": "1.0.0",
+    "description": "Third-party API operations used by the Wanderly browser application. API keys are entered by the user and kept in browser Local Storage."
+  },
+  "servers": [
+    {
+      "url": "https://api.restcountries.com",
+      "description": "REST Countries"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Countries",
+      "description": "Country and capital search"
+    },
+    {
+      "name": "Weather",
+      "description": "Current conditions from OpenWeather"
+    },
+    {
+      "name": "Photos",
+      "description": "Destination photography from Unsplash"
+    }
+  ],
+  "paths": {
+    "/countries/v5": {
+      "get": {
+        "tags": ["Countries"],
+        "summary": "Search countries by name or capital",
+        "security": [
+          { "restCountriesBearer": [] }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "Spain"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 25 }
+          },
+          {
+            "name": "response_fields",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "names.common,names.official,codes.alpha_2,codes.alpha_3,capitals.name,flag.url_svg,region,subregion,currencies,languages,population"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Country records matching the query" },
+          "401": { "description": "API key is missing or invalid" },
+          "403": { "description": "The API key is not authorized for this request" }
+        }
+      }
+    },
+    "/weather": {
+      "get": {
+        "tags": ["Weather"],
+        "summary": "Get current conditions for a destination capital",
+        "servers": [
+          { "url": "https://api.openweathermap.org/data/2.5" }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "Tokyo,JP"
+          },
+          {
+            "name": "appid",
+            "in": "query",
+            "required": true,
+            "description": "OpenWeather API key configured in the app settings.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "units",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "enum": ["metric"] }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Current weather report" },
+          "401": { "description": "The API key is invalid" }
+        },
+        "components": {
+          "securitySchemes": {
+            "restCountriesBearer": {
+              "type": "http",
+              "scheme": "bearer",
+              "description": "REST Countries v5 API key configured in app settings."
+            }
+          }
+        }
+      }
+    },
+    "/search/photos": {
+      "get": {
+        "tags": ["Photos"],
+        "summary": "Search destination photographs",
+        "servers": [
+          { "url": "https://api.unsplash.com" }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "Japan travel"
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "required": true,
+            "description": "Unsplash access key configured in app settings.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 4 }
+          },
+          {
+            "name": "orientation",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["landscape"] }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Matching Unsplash photos" },
+          "401": { "description": "The access key is invalid" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta
+      name="description"
+      content="Discover destinations, check the weather, and keep your travel plans in one place."
+    />
+    <title>Wanderly — your next trip starts here</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles/variables.css" />
+    <link rel="stylesheet" href="/assets/styles/main.css" />
+    <link rel="stylesheet" href="/assets/styles/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Wanderly home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 23.5 13.1 6l4.3 9.2 3.2-5 6.4 13.3H5Z" fill="currentColor" />
+              <path d="m10.5 23.5 5.2-7.7 5.4 7.7h-10.6Z" fill="#F8FAFC" />
+            </svg>
+          </span>
+          <span>Wanderly<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a class="nav-link is-active" href="#explore">Explore</a>
+          <a class="nav-link" href="#saved">Saved places <span id="favorite-count" class="nav-count">0</span></a>
+          <a class="nav-link" href="#travel-notes">My travel notes</a>
+        </nav>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <div class="header-actions">
+          <a class="icon-link" href="/api-docs.html" aria-label="API documentation" title="API documentation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></svg>
+          </a>
+          <button class="button button-outline button-small" id="open-settings" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.1.9-1.1 1.9-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-2.2l-.3-1.5a7.2 7.2 0 0 1-1.6-.6l-1.2.9-1.8-1.3.6-1.4a7 7 0 0 1-.7-1.5l-1.5-.3v-2.2l1.5-.3c.1-.6.3-1.1.6-1.6l-.8-1.3 1.4-1.7 1.3.7c.5-.3 1-.5 1.5-.6l.4-1.5h2.2l.3 1.5c.6.1 1.1.3 1.6.6l1.3-.8 1.7 1.4-.7 1.3c.3.5.5 1 .6 1.5l1.5.4v2.2l-1.5.3c-.1.4-.3.8-.5 1.2Z"/></svg>
+            API setup
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section class="hero" id="explore" aria-labelledby="hero-title">
+          <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR JOURNEY, WELL PLANNED</div>
+            <h1 id="hero-title">The world is<br />waiting <span>for you.</span></h1>
+            <p class="hero-copy">Find your next somewhere. Get to know the place, check the forecast, and make it yours.</p>
+            <form class="search-form" id="search-form" role="search">
+              <label class="sr-only" for="destination-search">Search for a country or capital city</label>
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="destination-search" name="destination" type="search" placeholder="Try “Japan” or “Lisbon”" autocomplete="off" required />
+              <button class="button button-primary search-button" type="submit">Explore <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="popular-searches">
+              <span>Popular:</span>
+              <button type="button" class="suggestion-chip" data-search="Japan">Japan</button>
+              <button type="button" class="suggestion-chip" data-search="Italy">Italy</button>
+              <button type="button" class="suggestion-chip" data-search="Costa Rica">Costa Rica</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-photo">
+              <div class="photo-badge"><span class="badge-sparkle">✦</span><span>MAKE ROOM<br /><strong>FOR WONDER</strong></span></div>
+            </div>
+            <div class="hero-stamp"><span>GO</span><span>FAR</span><span>✦</span></div>
+            <div class="hero-orbit"></div>
+          </div>
+          <div class="hero-bottom">
+            <span>CURIOUS BY NATURE. READY BY DESIGN.</span>
+            <span class="scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
+          </div>
+        </section>
+
+        <section class="content-section destination-section" id="destination-section" aria-labelledby="destination-heading" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">YOUR NEXT CHAPTER</p>
+              <h2 id="destination-heading">Destination details</h2>
+            </div>
+            <button type="button" class="button button-outline" id="favorite-toggle" aria-pressed="false">
+              <span class="heart-icon" aria-hidden="true">♡</span><span id="favorite-label">Save destination</span>
+            </button>
+          </div>
+          <div id="search-status" class="status-message" role="status" aria-live="polite"></div>
+          <div id="destination-content"></div>
+        </section>
+
+        <section class="content-section explore-section" aria-labelledby="inspiration-heading">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">A LITTLE INSPIRATION</p>
+              <h2 id="inspiration-heading">Somewhere to begin</h2>
+            </div>
+            <p class="section-aside">A good trip starts with a little curiosity.</p>
+          </div>
+          <div class="inspiration-grid">
+            <button class="inspiration-card inspiration-card-large" type="button" data-search="Portugal">
+              <span class="inspiration-label">COASTAL DAYS</span>
+              <span class="inspiration-name">Portugal</span>
+              <span class="inspiration-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="inspiration-card inspiration-card-small inspiration-card-japan" type="button" data-search="Japan">
+              <span class="inspiration-label">A DIFFERENT PACE</span>
+              <span class="inspiration-name">Japan</span>
+              <span class="inspiration-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="inspiration-card inspiration-card-small inspiration-card-morocco" type="button" data-search="Morocco">
+              <span class="inspiration-label">COLOUR & CULTURE</span>
+              <span class="inspiration-name">Morocco</span>
+              <span class="inspiration-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="content-section regions-section" aria-labelledby="regions-heading">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">EXPLORE THE MAP</p>
+              <h2 id="regions-heading">Go a little further</h2>
+            </div>
+            <p class="section-aside">17 ideas across Europe, Africa, and the Americas.</p>
+          </div>
+          <div class="region-grid">
+            <article class="region-card">
+              <div class="region-card-heading"><h3>Europe</h3><span>6 PLACES</span></div>
+              <div class="region-destinations">
+                <button type="button" data-search="Portugal">Portugal</button>
+                <button type="button" data-search="France">France</button>
+                <button type="button" data-search="Italy">Italy</button>
+                <button type="button" data-search="Spain">Spain</button>
+                <button type="button" data-search="Greece">Greece</button>
+                <button type="button" data-search="Norway">Norway</button>
+              </div>
+            </article>
+            <article class="region-card">
+              <div class="region-card-heading"><h3>Africa</h3><span>5 PLACES</span></div>
+              <div class="region-destinations">
+                <button type="button" data-search="Morocco">Morocco</button>
+                <button type="button" data-search="South Africa">South Africa</button>
+                <button type="button" data-search="Kenya">Kenya</button>
+                <button type="button" data-search="Egypt">Egypt</button>
+                <button type="button" data-search="Tanzania">Tanzania</button>
+              </div>
+            </article>
+            <article class="region-card">
+              <div class="region-card-heading"><h3>North America</h3><span>3 PLACES</span></div>
+              <div class="region-destinations">
+                <button type="button" data-search="Canada">Canada</button>
+                <button type="button" data-search="United States">United States</button>
+                <button type="button" data-search="Mexico">Mexico</button>
+              </div>
+            </article>
+            <article class="region-card">
+              <div class="region-card-heading"><h3>South America</h3><span>3 PLACES</span></div>
+              <div class="region-destinations">
+                <button type="button" data-search="Brazil">Brazil</button>
+                <button type="button" data-search="Argentina">Argentina</button>
+                <button type="button" data-search="Peru">Peru</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section saved-section" id="saved" aria-labelledby="saved-heading">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">YOUR SHORTLIST</p>
+              <h2 id="saved-heading">Places you love</h2>
+            </div>
+            <span class="section-aside" id="favorites-summary">Your next trip is taking shape.</span>
+          </div>
+          <div id="favorites-list" class="favorites-grid"></div>
+        </section>
+
+        <section class="content-section notes-section" id="travel-notes" aria-labelledby="notes-heading">
+          <div class="notes-intro">
+            <p class="section-kicker">DON'T FORGET THE DETAILS</p>
+            <h2 id="notes-heading">Your travel<br /><span>notebook.</span></h2>
+            <p>Save the little things you don't want to forget. A place to stay, a local tip, that restaurant someone recommended.</p>
+            <div class="notebook-decoration" aria-hidden="true">✳</div>
+          </div>
+          <div class="notes-panel">
+            <div class="notes-panel-heading"><span>FIELD NOTES</span><span class="notes-count" id="notes-count">0 NOTES</span></div>
+            <form id="note-form" class="note-form">
+              <label class="sr-only" for="note-destination">Destination for this note</label>
+              <select id="note-destination" name="destination" required>
+                <option value="">Choose a destination</option>
+              </select>
+              <label class="sr-only" for="note-text">Your travel note</label>
+              <textarea id="note-text" name="note" rows="3" maxlength="500" placeholder="Jot down a plan, place, or little reminder…" required></textarea>
+              <div class="note-form-footer"><span>UP TO 500 CHARACTERS</span><button type="submit" class="button button-dark">Add note <span aria-hidden="true">+</span></button></div>
+            </form>
+            <div id="notes-list" class="notes-list"></div>
+          </div>
+        </section>
+
+        <section class="recent-section" aria-labelledby="recent-heading">
+          <div class="recent-label"><span class="recent-dot"></span><h2 id="recent-heading">Recently explored</h2></div>
+          <div id="recent-list" class="recent-list"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="brand footer-brand" href="#" aria-label="Wanderly home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 23.5 13.1 6l4.3 9.2 3.2-5 6.4 13.3H5Z" fill="currentColor"/><path d="m10.5 23.5 5.2-7.7 5.4 7.7h-10.6Z" fill="#F8FAFC"/></svg></span>
+          <span>Wanderly<span class="brand-period">.</span></span>
+        </a>
+        <p>Made for the places that stay with you.</p>
+        <div class="footer-meta">
+          <span class="footer-author">Teddy Yannick Morel Guei</span>
+          <span class="footer-time"><span aria-hidden="true">LOCAL TIME</span> <time id="local-time" aria-label="Your local time">--:--</time></span>
+        </div>
+        <span class="footer-credit">WDD330 · TRAVEL PLANNER</span>
+      </footer>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-heading">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close settings">×</button></form>
+      <p class="section-kicker">A FEW LITTLE EXTRAS</p>
+      <h2 id="settings-heading">Connect your travel tools</h2>
+      <p class="dialog-description">Live country data, weather, and destination photography use API keys saved only in this browser. Featured destinations include saved details.</p>
+      <form id="settings-form" class="settings-form">
+        <label for="countries-api-key">REST Countries API key <span>Required for live country search · <a href="https://restcountries.com/sign-up" target="_blank" rel="noopener noreferrer">Get a key</a></span></label>
+        <input id="countries-api-key" name="countriesKey" type="password" autocomplete="off" placeholder="Paste your REST Countries key" />
+        <label for="weather-api-key">OpenWeather API key <span>Optional · current weather</span></label>
+        <input id="weather-api-key" name="weatherKey" type="password" autocomplete="off" placeholder="Paste your OpenWeather key" />
+        <label for="unsplash-api-key">Unsplash access key <span>Optional · destination photos</span></label>
+        <input id="unsplash-api-key" name="unsplashKey" type="password" autocomplete="off" placeholder="Paste your Unsplash access key" />
+        <p id="settings-feedback" class="settings-feedback" role="status"></p>
+        <div class="settings-actions">
+          <button type="button" class="button button-text" id="clear-settings">Clear saved keys</button>
+          <button type="submit" class="button button-primary">Save keys</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

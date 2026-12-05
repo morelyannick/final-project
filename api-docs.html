@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wanderly API documentation</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+    <style>
+      body { margin: 0; background: #f8faf8; }
+      .docs-header { padding: 18px max(24px, calc((100% - 1080px) / 2)); color: #fff; background: #244b3b; font: 600 14px "Arial", sans-serif; }
+      .docs-header a { color: #fff; text-decoration: none; }
+      #swagger-ui { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    </style>
+  </head>
+  <body>
+    <header class="docs-header"><a href="/">← Back to Wanderly</a></header>
+    <main id="swagger-ui" aria-label="Wanderly OpenAPI documentation"></main>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script>
+      window.ui = SwaggerUIBundle({
+        url: "/docs/openapi.json",
+        dom_id: "#swagger-ui",
+        deepLinking: true,
+        presets: [SwaggerUIBundle.presets.apis],
+        layout: "BaseLayout"
+      });
+    </script>
+  </body>
+</html>
