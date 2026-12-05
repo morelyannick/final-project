@@ -1,8 +1,10 @@
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
 
-export default defineConfig(({ command, mode }) => ({
-  base: command === "build" || mode === "production" ? "/final-project/" : "/",
+export default defineConfig(({ mode }) => ({
+  base: mode === "gh-pages" || process.env.DEPLOY_TARGET === "gh-pages"
+    ? "/final-project/"
+    : "/",
   build: {
     rollupOptions: {
       input: {

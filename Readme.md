@@ -300,12 +300,13 @@ During development, Vite proxies REST Countries v5 requests through `/api/countr
 
 ```bash
 npm run dev    # Start the development server
-npm run build  # Build the production site
+npm run build  # Build for Render/root deployment
+npm run build:gh # Build for GitHub Pages under /final-project/
 npm test       # Run the test suite once
 npm run lint   # Check application source with ESLint
 ```
 
-Production builds use the `/final-project/` base path for GitHub Pages. Deploy the contents of `dist/`; the build includes both the app and API documentation pages.
+Deploy the contents of `dist/`; both builds include the app and API documentation pages. `npm run build` uses `/` for Render, while `npm run build:gh` uses `/final-project/` for GitHub Pages.
 
 `npm link` is a separate npm command for linking a package into another local project. This application does not need it to run, and `npm run link` is not a configured project command.
 
