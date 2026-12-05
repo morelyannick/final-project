@@ -34,14 +34,14 @@ test("maps country API records into the view model", () => {
     currencies: { JPY: { name: "Japanese yen", symbol: "¥" } },
     languages: { jpn: "Japanese" },
     region: "Asia",
-    flags: { svg: "/flag.svg" },
+    flags: { svg: "https://flags.example/flag.svg" },
     cca2: "JP",
     cca3: "JPN",
   });
 
   assert.equal(country.name, "Japan");
   assert.equal(country.capital, "Tokyo");
-  assert.equal(country.flag, "/flag.svg");
+  assert.equal(country.flag, "https://flags.example/flag.svg");
   assert.equal(country.code, "JPN");
 });
 

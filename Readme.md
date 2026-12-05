@@ -305,9 +305,11 @@ npm test       # Run the test suite once
 npm run lint   # Check application source with ESLint
 ```
 
+Production builds use the `/final-project/` base path for GitHub Pages. Deploy the contents of `dist/`; the build includes both the app and API documentation pages.
+
 `npm link` is a separate npm command for linking a package into another local project. This application does not need it to run, and `npm run link` is not a configured project command.
 
-Open the interactive Swagger UI at `http://localhost:5173/api-docs.html` while the development server is running. The OpenAPI specification is in `docs/openapi.json`.
+Open the interactive Swagger UI at `http://localhost:5173/api-docs.html` while the development server is running. The OpenAPI specification is in `public/docs/openapi.json`.
 
 ---
 

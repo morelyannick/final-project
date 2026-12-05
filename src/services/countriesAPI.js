@@ -2,7 +2,7 @@ import { COUNTRIES_FIELDS } from "../utils/constants.js";
 import { findFallbackCountry } from "../data/fallbackCountries.js";
 
 const API_ROOT = import.meta.env?.DEV
-  ? "/api/countries/countries/v5"
+  ? "api/countries/countries/v5"
   : "https://api.restcountries.com/countries/v5";
 async function requestCountries(path, apiKey) {
   const response = await fetch(`${API_ROOT}${path}`, {
